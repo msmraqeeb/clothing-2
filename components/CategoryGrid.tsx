@@ -26,7 +26,7 @@ export const CategoryGrid: React.FC<CategoryGridProps> = ({ title, categoryIds =
     };
 
     return (
-        <section className="py-10 bg-white">
+        <section className="py-6 md:py-10 bg-white">
             <div className="max-w-7xl mx-auto px-6">
 
 

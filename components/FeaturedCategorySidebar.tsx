@@ -26,7 +26,7 @@ const FeaturedCategorySidebar: React.FC<FeaturedCategorySidebarProps> = ({
     if (!products.length) return null;
 
     return (
-        <section className="w-full py-10 bg-white">
+        <section className="w-full py-6 md:py-10 bg-white">
             <div className="max-w-7xl mx-auto px-6">
                 {/* Header */}
                 <div className="mb-8 border-b border-gray-100 pb-4">

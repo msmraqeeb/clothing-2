@@ -36,7 +36,7 @@ const Header: React.FC = () => {
   useEffect(() => {
     setIsMobileMenuOpen(false);
     setIsSearchOpen(false);
-  }, [location.pathname]);
+  }, [location.pathname, location.search]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -318,23 +318,23 @@ const Header: React.FC = () => {
           </div>
 
           <div className="flex-1 overflow-y-auto p-5 flex flex-col gap-1">
-            <Link to="/" className="text-base font-bold text-gray-800 py-3 border-b border-gray-50">Home</Link>
-            <Link to="/products" className="text-base font-bold text-gray-800 py-3 border-b border-gray-50">All Products</Link>
+            <Link to="/" onClick={() => setIsMobileMenuOpen(false)} className="text-base font-bold text-gray-800 py-3 border-b border-gray-50">Home</Link>
+            <Link to="/products" onClick={() => setIsMobileMenuOpen(false)} className="text-base font-bold text-gray-800 py-3 border-b border-gray-50">All Products</Link>
             {useStore().categories.filter(c => !c.parentId).map(c => (
-              <Link key={c.id} to={`/products?category=${c.name}`} className="text-base font-medium text-gray-600 py-3 border-b border-gray-50 ml-2">{c.name}</Link>
+              <Link key={c.id} to={`/products?category=${encodeURIComponent(c.name)}`} onClick={() => setIsMobileMenuOpen(false)} className="text-base font-medium text-gray-600 py-3 border-b border-gray-50 ml-2">{c.name}</Link>
             ))}
           </div>
 
           <div className="p-4 bg-gray-50 border-t border-gray-100 grid grid-cols-4 gap-2">
-            <Link to="/" className="flex flex-col items-center justify-center gap-1 py-1">
+            <Link to="/track-order" onClick={() => setIsMobileMenuOpen(false)} className="flex flex-col items-center justify-center gap-1 py-1">
               <MapPin size={20} className="text-gray-500" />
               <span className="text-[9px] font-bold text-gray-500 uppercase">Track</span>
             </Link>
-            <Link to="/my-account" className="flex flex-col items-center justify-center gap-1 py-1">
+            <Link to="/my-account" onClick={() => setIsMobileMenuOpen(false)} className="flex flex-col items-center justify-center gap-1 py-1">
               <User size={20} className="text-gray-500" />
               <span className="text-[9px] font-bold text-gray-500 uppercase">Acnt</span>
             </Link>
-            <Link to="/my-account?tab=wishlist" className="flex flex-col items-center justify-center gap-1 py-1">
+            <Link to="/my-account?tab=wishlist" onClick={() => setIsMobileMenuOpen(false)} className="flex flex-col items-center justify-center gap-1 py-1">
               <Heart size={20} className="text-gray-500" />
               <span className="text-[9px] font-bold text-gray-500 uppercase">Wish</span>
             </Link>

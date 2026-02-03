@@ -9,6 +9,9 @@ interface BannerSliderProps {
 
 const BannerSlider: React.FC<BannerSliderProps> = ({ banners }) => {
     const [currentSlide, setCurrentSlide] = useState(0);
+    const [touchStart, setTouchStart] = useState(0);
+    const [touchEnd, setTouchEnd] = useState(0);
+    const minSwipeDistance = 50;
 
     useEffect(() => {
         if (banners.length <= 1) return;
@@ -21,10 +24,37 @@ const BannerSlider: React.FC<BannerSliderProps> = ({ banners }) => {
     const nextSlide = () => setCurrentSlide((prev) => (prev + 1) % banners.length);
     const prevSlide = () => setCurrentSlide((prev) => (prev - 1 + banners.length) % banners.length);
 
+    const onTouchStart = (e: React.TouchEvent) => {
+        setTouchEnd(0); // Reset touch end
+        setTouchStart(e.targetTouches[0].clientX);
+    };
+
+    const onTouchMove = (e: React.TouchEvent) => {
+        setTouchEnd(e.targetTouches[0].clientX);
+    };
+
+    const onTouchEnd = () => {
+        if (!touchStart || !touchEnd) return;
+        const distance = touchStart - touchEnd;
+        const isLeftSwipe = distance > minSwipeDistance;
+        const isRightSwipe = distance < -minSwipeDistance;
+
+        if (isLeftSwipe) {
+            nextSlide();
+        } else if (isRightSwipe) {
+            prevSlide();
+        }
+    };
+
     if (banners.length === 0) return null;
 
     return (
-        <div className="relative w-full md:h-[600px] overflow-hidden group bg-gray-100">
+        <div
+            className="relative w-full md:h-[600px] overflow-hidden group bg-gray-100"
+            onTouchStart={onTouchStart}
+            onTouchMove={onTouchMove}
+            onTouchEnd={onTouchEnd}
+        >
             <div
                 className="flex transition-transform duration-700 ease-out"
                 style={{ transform: `translateX(-${currentSlide * 100}%)` }}

@@ -32,7 +32,7 @@ const ProductSlider: React.FC<ProductSliderProps> = ({ title, subtitle, products
     if (products.length === 0) return null;
 
     return (
-        <section className="w-full py-8 bg-white relative z-20">
+        <section className="w-full py-6 md:py-8 bg-white relative z-20">
             <div className="w-full px-2 md:px-4">
                 <div className="flex flex-col items-center justify-center mb-8 relative">
                     <div className="text-center space-y-2 mb-2">
