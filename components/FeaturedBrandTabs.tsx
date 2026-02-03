@@ -43,7 +43,7 @@ const FeaturedBrandTabs: React.FC<FeaturedBrandTabsProps> = ({ title, brandNames
                                 key={brand}
                                 onClick={() => setActiveBrand(brand)}
                                 className={`px-6 py-2 rounded-none border border-gray-200 text-sm font-bold uppercase tracking-wider transition-all duration-300 ${activeBrand === brand
-                                    ? 'bg-orange-500 text-white border-orange-500 shadow-lg scale-105'
+                                    ? 'bg-orange-600 text-white border-orange-600 shadow-lg scale-105'
                                     : 'bg-white text-gray-600 hover:bg-gray-50 hover:border-gray-300'
                                     }`}
                             >
@@ -101,7 +101,7 @@ const FeaturedBrandTabs: React.FC<FeaturedBrandTabsProps> = ({ title, brandNames
                                     </div>
                                     <button
                                         onClick={() => addToCart(product)}
-                                        className="w-full bg-orange-500 text-white text-xs font-bold uppercase py-2 tracking-widest hover:bg-black transition-colors"
+                                        className="w-full bg-orange-600 text-white text-xs font-bold uppercase py-2 tracking-widest hover:bg-black transition-colors"
                                     >
                                         Buy Now
                                     </button>

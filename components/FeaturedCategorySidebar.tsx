@@ -1,8 +1,7 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
-import ProductCard from './ProductCard';
 import { Product } from '../types';
+import { useStore } from '../context/StoreContext';
 
 interface FeaturedCategorySidebarProps {
     title: string;
@@ -23,6 +22,9 @@ const FeaturedCategorySidebar: React.FC<FeaturedCategorySidebarProps> = ({
     viewAllLink,
     banner
 }) => {
+    const { addToCart } = useStore();
+    const navigate = useNavigate();
+
     if (!products.length) return null;
 
     return (
@@ -77,9 +79,54 @@ const FeaturedCategorySidebar: React.FC<FeaturedCategorySidebarProps> = ({
                     {/* Product Grid */}
                     <div className="lg:col-span-4">
                         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
-                            {products.slice(0, 8).map(product => (
-                                <ProductCard key={product.id} product={product} />
-                            ))}
+                            {products.slice(0, 8).map(product => {
+                                const isDiscounted = product.originalPrice !== undefined && product.originalPrice > product.price;
+
+                                return (
+                                    <div key={product.id} className="group flex flex-col items-center text-center">
+                                        <div className="relative w-full aspect-[3/4] overflow-hidden rounded-xl mb-3 bg-gray-100">
+                                            <Link to={`/product/${product.slug}`}>
+                                                <img
+                                                    src={product.images[0]}
+                                                    alt={product.name}
+                                                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                                                />
+                                            </Link>
+                                        </div>
+
+                                        <Link to={`/product/${product.slug}`} className="block mb-2">
+                                            <h3 className="text-sm font-bold text-gray-800 hover:text-orange-600 transition-colors line-clamp-1 px-1">
+                                                {product.name}
+                                            </h3>
+                                        </Link>
+
+                                        <button
+                                            onClick={(e) => {
+                                                e.preventDefault();
+                                                if (product.variants && product.variants.length > 0) {
+                                                    navigate(`/product/${product.slug}`);
+                                                } else {
+                                                    addToCart(product);
+                                                }
+                                            }}
+                                            className="w-full bg-orange-600 text-white text-[10px] md:text-xs font-black uppercase py-2.5 rounded-sm tracking-widest hover:bg-black transition-colors mb-2"
+                                        >
+                                            Buy Now
+                                        </button>
+
+                                        <div className="flex items-center justify-center gap-2">
+                                            {isDiscounted && (
+                                                <span className="text-xs text-gray-400 line-through font-bold">
+                                                    ৳{product.originalPrice?.toLocaleString()}
+                                                </span>
+                                            )}
+                                            <span className="text-sm md:text-base font-black text-gray-900">
+                                                ৳{product.price.toLocaleString()}
+                                            </span>
+                                        </div>
+                                    </div>
+                                );
+                            })}
                         </div>
                     </div>
                 </div>
