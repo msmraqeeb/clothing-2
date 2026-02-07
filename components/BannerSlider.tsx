@@ -50,7 +50,7 @@ const BannerSlider: React.FC<BannerSliderProps> = ({ banners }) => {
 
     return (
         <div
-            className="relative w-full md:h-[600px] overflow-hidden group bg-gray-100"
+            className="relative w-full overflow-hidden group bg-gray-100"
             onTouchStart={onTouchStart}
             onTouchMove={onTouchMove}
             onTouchEnd={onTouchEnd}
@@ -64,7 +64,7 @@ const BannerSlider: React.FC<BannerSliderProps> = ({ banners }) => {
                         <img
                             src={banner.image_url}
                             alt={banner.title || 'Banner'}
-                            className="w-full h-auto md:h-full md:object-cover"
+                            className="w-full h-auto object-cover"
                         />
 
 
